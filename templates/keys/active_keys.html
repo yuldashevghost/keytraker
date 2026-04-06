@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Band kalitlar | Kalit KMS{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-2">
+    <h1 class="h4 mb-0">Band kalitlar</h1>
+  </div>
+
+  <form method="get" class="row g-2 mb-3">
+    <div class="col-12 col-md-4">
+      <input
+        type="number"
+        name="key_number"
+        min="1"
+        max="550"
+        class="form-control"
+        placeholder="Kalit raqami (masalan: 102)"
+        value="{{ filtered_key_number }}"
+      />
+    </div>
+    <div class="col-6 col-md-2">
+      <button type="submit" class="btn btn-primary w-100">Qidirish</button>
+    </div>
+    <div class="col-6 col-md-2">
+      <a href="{% url 'active_keys' %}" class="btn btn-outline-secondary w-100">Tozalash</a>
+    </div>
+  </form>
+
+  {% if active_keys %}
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Kalit</th>
+            <th>Kim olgan</th>
+            <th>Telefon</th>
+            <th>Olingan vaqti</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for k in active_keys %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td class="fw-semibold">#{{ k.key_number }}</td>
+              <td>{{ k.user.fio_short }}</td>
+              <td>{{ k.user.phone_number }}</td>
+              <td>{{ k.taken_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-secondary">Hozircha band kalitlar yo'q.</div>
+  {% endif %}
+{% endblock %}
+

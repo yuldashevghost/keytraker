@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Arxiv | Kalit KMS{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-2">
+    <h1 class="h4 mb-0">Arxiv</h1>
+  </div>
+
+  <form method="get" class="row g-2 mb-3">
+    <div class="col-12 col-md-4">
+      <input
+        type="number"
+        name="key_number"
+        min="1"
+        max="550"
+        class="form-control"
+        placeholder="Kalit raqami (masalan: 102)"
+        value="{{ filtered_key_number }}"
+      />
+    </div>
+    <div class="col-6 col-md-2">
+      <button type="submit" class="btn btn-primary w-100">Qidirish</button>
+    </div>
+    <div class="col-6 col-md-2">
+      <a href="{% url 'key_archive' %}" class="btn btn-outline-secondary w-100">Tozalash</a>
+    </div>
+  </form>
+
+  {% if history %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>User (F.I.Sh)</th>
+            <th>Telefon</th>
+            <th>Kalit</th>
+            <th>Olingan vaqt</th>
+            <th>Qaytarilgan vaqt</th>
+            <th>Izoh</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for h in history %}
+            <tr>
+              <td>{{ h.user.fio_short }}</td>
+              <td>{{ h.user.phone_number }}</td>
+              <td class="fw-semibold">#{{ h.key_number }}</td>
+              <td>{{ h.taken_at|date:"Y-m-d H:i" }}</td>
+              <td>{{ h.returned_at|date:"Y-m-d H:i" }}</td>
+              <td>{{ h.comment|default:"—" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-secondary">Hozircha arxiv bo'sh.</div>
+  {% endif %}
+{% endblock %}
+

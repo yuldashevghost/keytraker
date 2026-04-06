@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Kalit #{{ key_number }} | Kalit KMS{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-7 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="h5 mb-3">Kalit #{{ key_number }}</h1>
+
+          {% if not active_for_key %}
+            <div class="alert alert-success">
+              Ushbu kalit hozir <b>available</b>.
+            </div>
+
+            <form method="post">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="take" />
+              <button type="submit" class="btn btn-primary w-100">
+                Kalitni olish
+              </button>
+            </form>
+
+          {% else %}
+            {% if active_for_key.user == request.user %}
+              <div class="alert alert-info">
+                Siz hozir <b>kalit #{{ key_number }}</b> ni ushlab turibsiz.
+              </div>
+
+              <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="return" />
+                <button type="submit" class="btn btn-warning w-100">
+                  Kalitni qaytarish
+                </button>
+              </form>
+            {% else %}
+              <div class="alert alert-danger">
+                Ushbu kalit band. Uni olgan foydalanuvchi:
+                <b>{{ active_for_key.user.fio_short }}</b>
+                ({{ active_for_key.user.phone_number }})
+              </div>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

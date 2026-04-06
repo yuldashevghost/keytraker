@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Kalit olish | Kalit KMS{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-7 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="h5 mb-2">Kalitni olish</h1>
+          <div class="text-muted mb-3">
+            Kalit: <span class="fw-semibold">{{ key_obj.name }}</span>
+          </div>
+
+          <div class="alert alert-success mb-3">
+            Ushbu kalit hozir <b>available</b>. Tasdiqlasangiz, kalit sizga biriktiriladi.
+          </div>
+
+          {% if key_obj.key_number %}
+            <form
+              method="post"
+              action="{% url 'take_key_both' key_obj.key_number key_obj.uuid %}"
+            >
+          {% else %}
+            <form method="post" action="{% url 'take_key' key_obj.uuid %}">
+          {% endif %}
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary w-100">
+              Kalitni tasdiqlab olish
+            </button>
+            </form>
+
+          <div class="text-center mt-3">
+            {% if key_obj.key_number %}
+              <a
+                href="{% url 'key_detail_both' key_obj.key_number key_obj.uuid %}"
+              >Orqaga</a>
+            {% else %}
+              <a href="{% url 'key_detail' key_obj.uuid %}">Orqaga</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

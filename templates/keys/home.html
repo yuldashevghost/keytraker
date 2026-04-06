@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Kalit KMS{% endblock %}
+
+{% block content %}
+  <div class="row g-3">
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="h5 mb-3">Kalitni boshqarish</h1>
+
+          <div class="mb-2">
+            <label class="form-label" for="keyNumber">Kalit raqami (1 - 550)</label>
+          </div>
+
+          <form method="post" class="row g-2 align-items-end">
+            {% csrf_token %}
+            <div class="col-12">
+              <input
+                type="number"
+                id="keyNumber"
+                name="key_number"
+                class="form-control"
+                min="1"
+                max="550"
+                placeholder="Masalan: 12"
+                required
+              />
+            </div>
+            <div class="col-12 d-flex gap-2 flex-wrap">
+              <button type="submit" name="action" value="take" class="btn btn-primary">
+                Kalitni olish
+              </button>
+            </div>
+          </form>
+
+          {% if active_key %}
+            <hr />
+            <div class="small text-muted">
+              Sizda aktiv kalit bor: <b>#{{ active_key.key_number }}</b>
+              <div>Olingan vaqt: {{ active_key.taken_at|date:"Y-m-d H:i" }}</div>
+            </div>
+            <div class="mt-3">
+              <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                  <label for="comment" class="form-label">Izoh (ixtiyoriy)</label>
+                  <textarea
+                    id="comment"
+                    name="comment"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Kalitni qaytarish uchun izoh..."
+                  ></textarea>
+                </div>
+                <button type="submit" name="action" value="return" class="btn btn-warning w-100">
+                  Kalitni qaytarish
+                </button>
+              </form>
+            </div>
+          {% else %}
+            <div class="mt-3 alert alert-info mb-0">
+              Hozirda sizda aktiv kalit yo'q.
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Qoidalar</h2>
+          <ul class="mb-0">
+            <li>Bitta user bir vaqtning o'zida faqat 1 ta kalit olishi mumkin.</li>
+            <li>Kalit boshqa userda bo'lsa, tizim “Bu kalit band” deb xabar beradi.</li>
+            <li>Kalit qaytarilganda aktivdan o'chadi va arxivga yoziladi.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
